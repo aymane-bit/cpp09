@@ -6,7 +6,7 @@
 /*   By: aymane <aymane@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 16:54:22 by aymane            #+#    #+#             */
-/*   Updated: 2025/10/01 19:02:31 by aymane           ###   ########.fr       */
+/*   Updated: 2025/10/15 05:21:32 by aymane           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,10 @@
 
 #include <iostream>
 #include <map>
+#include <fstream>   // for file streams
+#include <string>    // for std::string
+# include <sstream>
+
 
 class BitcoinExchange
 {
@@ -23,10 +27,15 @@ class BitcoinExchange
     
     public :
     // C.O.F
+        ~BitcoinExchange();
         BitcoinExchange();
         BitcoinExchange(const BitcoinExchange& original);
-
-    
+        BitcoinExchange& operator=(const BitcoinExchange& original);
+    // Methods
+        void    loadData   (void);
+        void    openData   (const char* fileName);
+        bool    isValidDate(std::string     date);
+        bool    isvalidVal (std::string      val);
 };
 
 
